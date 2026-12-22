@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGuard AI - Analysis Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Job Analysis Report</h1>
+    <p class="subtitle">Your job description has been analysed.</p>
+
+    <div class="risk-card">
+        <h2>AI Prediction</h2>
+        <h2>{{ prediction }}</h2>
+    </div>
+
+    <div class="risk-card">
+        <h2>Scam Warning Score</h2>
+        <div class="risk-number">{{ risk_score }}<span>/100</span></div>
+        <div class="risk-bar">
+            <div class="risk-fill" style="width: {{ risk_score }}%;"></div>
+        </div>
+        <h3>{{ risk_level }}</h3>
+        <p>This score is based on predefined warning phrases, not a verified probability of fraud.</p>
+    </div>
+
+    <h2 class="section-title">Suspicious Signs Detected</h2>
+
+    {% if suspicious_signs %}
+        <ul>
+            {% for sign in suspicious_signs %}
+                <li>{{ sign }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No predefined warning phrases were detected.</p>
+    {% endif %}
+
+    <div class="stat-card">
+        <h3>Safety Recommendation</h3>
+        <p>Verify the company and recruiter independently. Never pay money to secure a job.</p>
+    </div>
+
+    <p class="note">
+        AI predictions are indicators, not guarantees. Always verify employers independently.
+    </p>
+
+    <a href="/" class="back-button">Analyse Another Job</a>
+
+</div>
+<footer class="footer">
+    🛡️ JobGuard AI – Making Job Searching Safer with AI.
+    <p>Stay Alert. Stay Safe.</p>
+</footer>
+</body>
+</html>

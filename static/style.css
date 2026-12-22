@@ -1,0 +1,553 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #101c3a, #243b67);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: #172b50;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #666;
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #243b67;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 15px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+textarea:focus {
+    outline: 2px solid #4169e1;
+    border-color: #4169e1;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #2457c5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #173f99;
+}
+
+.note {
+    margin-top: 22px;
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.error {
+    color: #c62828;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.result-box {
+    background: #eef3ff;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 12px;
+    text-align: center;
+    border-left: 5px solid #2457c5;
+}
+
+.result-box h2 {
+    color: #173f99;
+    font-size: 24px;
+}
+
+h3 {
+    color: #172b50;
+    margin: 20px 0 15px;
+}
+
+ul {
+    padding-left: 25px;
+    line-height: 2;
+    color: #444;
+}
+
+.back-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #2457c5;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #173f99;
+}
+
+.section-title {
+    color: #172b50;
+    margin: 30px 0 18px;
+    font-size: 21px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #eef3ff;
+    padding: 18px 10px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #2457c5;
+}
+
+.stat-card h3 {
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2457c5;
+}
+
+@media (max-width: 550px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.risk-card {
+    background: #f4f6fb;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.risk-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: #2457c5;
+    margin: 15px 0;
+}
+
+.risk-number span {
+    font-size: 18px;
+    color: #777;
+}
+
+.risk-bar {
+    width: 100%;
+    height: 14px;
+    background: #dce2ef;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.risk-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #36a269, #e6a23c, #d94343);
+    border-radius: 20px;
+}
+
+.risk-level {
+    margin-top: 18px;
+    color: #2457c5;
+}
+
+
+/* JobGuard AI - Enhanced Design */
+
+body {
+    background: #eef2f8;
+    font-family: Arial, sans-serif;
+    color: #172b50;
+}
+
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+h1 {
+    color: #173d7a;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #68758a;
+    line-height: 1.6;
+}
+
+button, .back-button {
+    background: #2457c5;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+}
+
+button:hover, .back-button:hover {
+    background: #173d7a;
+}
+
+textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 14px;
+    border: 1px solid #ccd5e3;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+.stat-card, .risk-card {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.note {
+    color: #68758a;
+    font-size: 13px;
+    margin-top: 25px;
+}
+/* Centered Job Poster Scanner */
+
+#jobImage {
+    display: block;
+    margin: 20px auto;
+    padding: 15px;
+    width: 90%;
+    max-width: 450px;
+    background: #f1f5ff;
+    border: 2px dashed #2457c5;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#scanStatus {
+    text-align: center;
+    color: #2457c5;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.container > p {
+    line-height: 1.6;
+}
+
+.container > button {
+    display: block;
+    margin: 15px auto;
+    min-width: 220px;
+}
+
+.container input[type="file"] {
+    cursor: pointer;
+}
+.scanner-title,
+.scanner-description {
+    text-align: center;
+}
+
+.scanner-title {
+    color: #173d7a;
+    font-size: 25px;
+    margin-top: 35px;
+}
+
+.scanner-description {
+    color: #68758a;
+    margin-bottom: 20px;
+}
+/* Full-width JobGuard AI homepage layout */
+
+.container {
+    display: block !important;
+    width: 92% !important;
+    max-width: 1200px !important;
+    margin: 25px auto !important;
+    padding: 35px !important;
+    box-sizing: border-box;
+}
+
+/* Main title centred across the page */
+h1 {
+    display: block;
+    width: 100%;
+    text-align: center !important;
+    font-size: 38px;
+    margin: 15px auto 20px;
+}
+
+/* Subtitle centred */
+.subtitle {
+    text-align: center !important;
+    width: 100%;
+}
+
+/* All homepage sections arranged vertically */
+.section-title {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 35px auto 20px;
+}
+
+/* How JobGuard AI Works cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.stat-card {
+    width: auto;
+    box-sizing: border-box;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+/* Responsive layout */
+@media (max-width: 650px) {
+    .container {
+        width: 96% !important;
+        padding: 18px !important;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+/* Fix JobGuard AI full-page layout */
+
+html, body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+
+.container {
+    display: block !important;
+    width: 94% !important;
+    max-width: 1250px !important;
+    margin: 30px auto !important;
+    padding: 35px !important;
+    box-sizing: border-box !important;
+    float: none !important;
+}
+
+h1 {
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 42px !important;
+    margin: 20px auto !important;
+}
+
+.subtitle {
+    text-align: center !important;
+}
+
+.section-title {
+    text-align: center !important;
+}
+
+.scanner-box {
+    width: 100% !important;
+    margin: 30px auto !important;
+}
+/* JobGuard AI Branding */
+
+h1 {
+    color: #173d7a;
+    font-size: 48px !important;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 17px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+/* Professional Dashboard Cards */
+
+.dashboard-card {
+    background: linear-gradient(135deg, #ffffff, #eaf1ff);
+    border: 1px solid #d7e3fa;
+    border-bottom: 4px solid #2457c5;
+    border-radius: 16px;
+    padding: 28px 18px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(36, 87, 197, 0.12);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+    color: #344563;
+    font-size: 15px;
+}
+
+.dashboard-card p {
+    color: #2457c5;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.dashboard-card small {
+    color: #718096;
+    font-size: 13px;
+}
+/* Professional Analysis Report */
+
+.risk-card {
+    background: #f5f8ff;
+    border: 1px solid #d7e3fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.risk-card h2 {
+    color: #173d7a;
+}
+
+.risk-number {
+    font-size: 42px;
+    font-weight: bold;
+    color: #2457c5;
+    margin: 15px;
+}
+
+.risk-bar {
+    height: 12px;
+    background: #dce5f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.risk-fill {
+    height: 100%;
+    background: #2457c5;
+    border-radius: 10px;
+}
+
+.stat-card {
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.note {
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+}
+
+.back-button {
+    display: block;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 12px 25px;
+    background: #2457c5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+.footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 25px;
+    color: #64748b;
+    border-top: 1px solid #dce5f5;
+    font-size: 14px;
+}
+
+.footer p {
+    color: #2457c5;
+    font-weight: bold;
+    margin-top: 8px;
+}

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Job Detection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🛡️ JobGuard AI</h1>
+        <p class="subtitle">
+    Smart AI-Powered Fake Job Detection & Scam Prevention
+</p>
+
+        <p class="subtitle">
+            Intelligent analysis to identify potentially fraudulent job opportunities.
+        </p>
+
+        <h2 class="section-title">Detection Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Analysed</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Potentially Fake</h3>
+                <p>{{ fake }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Potentially Genuine</h3>
+                <p>{{ genuine }}</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Analyse a Job</h2>
+
+        <form action="/predict" method="POST">
+
+            <label for="job_description">
+                Paste the Job Description
+            </label>
+
+            <textarea
+                id="job_description"
+                name="job_description"
+                placeholder="Paste the complete job description here..."
+                required
+            ></textarea>
+
+            <button type="submit">Analyse Job</button>
+
+        </form>
+
+<h2 class="section-title scanner-title">Scan a Job Poster</h2>
+
+<p class="scanner-description">Upload a job advertisement image to extract and analyse its text.</p>
+
+
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+< ch2lass="section-title">Scan a Job Poster</h2>
+
+<p>Upload a job advertisement image to extract and analyse its text.</p>
+
+<input type="file" id="jobImage" accept="image/*">
+
+<button type="button" onclick="scanPoster()">Scan Job Poster</button>
+
+<p id="scanStatus"></p>
+<h2 class="section-title">🛡️ Scam Awareness Centre</h2>
+<h2 class="section-title">How JobGuard AI Helps</h2>
+
+<div class="stats">
+
+    <div class="stat-card dashboard-card">
+        <div class="card-icon">📊</div>
+        <h3>Total Analysed</h3>
+        <p>{{ total }}</p>
+        <small>Jobs checked</small>
+    </div>
+
+    <div class="stat-card dashboard-card">
+        <div class="card-icon">🚨</div>
+        <h3>Potentially Fake</h3>
+        <p>{{ fake }}</p>
+        <small>Jobs flagged</small>
+    </div>
+
+    <div class="stat-card dashboard-card">
+        <div class="card-icon">🛡️</div>
+        <h3>Potentially Genuine</h3>
+        <p>{{ genuine }}</p>
+        <small>Jobs checked</small>
+    </div>
+
+</div>
+
+    <div class="stat-card">
+        <h3>Genuine Job Analysis</h3>
+        <p>02</p>
+        <small>Checks job descriptions for potential warning signs.</small>
+    </div>
+
+    <div class="stat-card">
+        <h3>Safety Guidance</h3>
+        <p>03</p>
+        <small>Provides awareness and verification tips.</small>
+    </div>
+</div>
+
+<div class="stat-card">
+    <h3>Warning Signs of Fake Jobs</h3>
+    <ul>
+        <li>Requests for registration or security fees.</li>
+        <li>Promises guaranteed jobs without proper interviews.</li>
+        <li>Requests for bank details or sensitive information.</li>
+        <li>Unprofessional email addresses or suspicious links.</li>
+        <li>Unrealistic salary offers for very little work.</li>
+    </ul>
+</div>
+
+<div class="stat-card">
+    <h3>Stay Safe While Applying</h3>
+    <ul>
+        <li>Verify the company through its official website.</li>
+        <li>Never pay money to secure a job.</li>
+        <li>Check the recruiter's identity.</li>
+        <li>Read the job description carefully.</li>
+    </ul>
+</div>
+
+
+        <p class="note">
+            AI-powered predictions are indicators, not guarantees.
+            Always verify employers independently.
+        </p>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<script>
+async function scanPoster() {
+    const file = document.getElementById("jobImage").files[0];
+    const status = document.getElementById("scanStatus");
+
+    if (!file) {
+        status.innerText = "Please upload a job poster first.";
+        return;
+    }
+
+    status.innerText = "Reading image... Please wait.";
+
+    try {
+        const result = await Tesseract.recognize(file, "eng");
+        const extractedText = result.data.text.trim();
+
+        if (!extractedText) {
+            status.innerText = "No readable text found in this image.";
+            return;
+        }
+
+        sessionStorage.setItem("posterText", extractedText);
+        document.getElementById("job_description").value = extractedText;
+status.innerText = "Text extracted successfully! Scroll up and click Analyse Job.";
+document.getElementById("job_description").scrollIntoView({behavior: "smooth"});
+    } catch (error) {
+        status.innerText = "Unable to scan image. Please try again.";
+    }
+}
+</script>
+<footer class="footer">
+    🛡️ JobGuard AI – Making Job Searching Safer with AI.
+    <p>Stay Alert. Stay Safe.</p>
+</footer>
+</body>
+</html>
+
+<h2 class="section-title">How JobGuard AI Works</h2>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>01. Input</h3>
+        <p style="font-size:16px;">Submit Job Details</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>02. Analyse</h3>
+        <p style="font-size:16px;">AI-Based Detection</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>03. Result</h3>
+        <p style="font-size:16px;">View Risk Indicators</p>
+    </div>
+
+</div>
+
